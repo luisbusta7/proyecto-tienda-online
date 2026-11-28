@@ -1,0 +1,19 @@
+# Entorno virtual
+venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+
+# Base de datos local
+db.sqlite3
+
+# Secretos
+.env
+
+# Imágenes subidas por usuarios
+media/
+
+# Archivos del sistema y del editor
+.DS_Store
+.vscode/
