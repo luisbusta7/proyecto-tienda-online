@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tienda{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <a href="{% url 'tienda:product_list' %}">Tienda</a>
+        {% if user.is_authenticated %}
+            <span>Hola, {{ user.username }}</span>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

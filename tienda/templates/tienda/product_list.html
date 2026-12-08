@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}Productos{% endif %}{% endblock %}
+
+{% block content %}
+    <nav>
+        <h3>Categorías</h3>
+        <ul>
+            <li><a href="{% url 'tienda:product_list' %}">Todas</a></li>
+            {% for c in categories %}
+                <li><a href="{% url 'tienda:product_list_by_category' c.slug %}">{{ c.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+
+    <section>
+        <h1>{% if category %}{{ category.name }}{% else %}Todos los productos{% endif %}</h1>
+
+        {% for product in products %}
+            <article>
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.category.name }}</p>
+                <p>{{ product.price }} €</p>
+            </article>
+        {% empty %}
+            <p>No hay productos disponibles.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
