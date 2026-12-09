@@ -14,3 +14,8 @@ def product_list(request, category_slug=None):
     context = {'category': category, 'categories': categories, 'products': products}
     return render(request, 'tienda/product_list.html', context)
 
+def product_detail(request, id, slug):
+    product = get_object_or_404(Product.objects.select_related('category'), id=id, slug=slug, available=True)
+    context = {'product': product}
+    return render(request, 'tienda/product_detail.html', context)
+

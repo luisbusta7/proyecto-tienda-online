@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <p>
+        <a href="{% url 'tienda:product_list' %}">Productos</a> /
+        <a href="{% url 'tienda:product_list_by_category' product.category.slug %}">{{ product.category.name }}</a>
+    </p>
+
+    <h1>{{ product.name }}</h1>
+    <p><strong>{{ product.price }} €</strong></p>
+
+    {% if product.stock > 0 %}
+        <p>En stock: {{ product.stock }} unidades</p>
+    {% else %}
+        <p>Agotado</p>
+    {% endif %}
+
+    {{ product.description|linebreaks }}
+{% endblock %}

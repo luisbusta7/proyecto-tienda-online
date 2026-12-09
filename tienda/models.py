@@ -2,6 +2,7 @@ from decimal import Decimal
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.conf import settings
+from django.urls import reverse
 
 class Category(models.Model):
     name = models.CharField("nombre", max_length=100, unique=True)
@@ -43,6 +44,10 @@ class Product(models.Model):
 
         def __str__(self):
             return self.name
+        
+        def get_absolute_url(self):
+            return reverse("tienda:product_detail", args=[self.id, self.slug])
+        
         
 class Order(models.Model):
     class Status(models.TextChoices):

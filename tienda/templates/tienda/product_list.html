@@ -18,7 +18,7 @@
 
         {% for product in products %}
             <article>
-                <h2>{{ product.name }}</h2>
+                <h2><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
                 <p>{{ product.category.name }}</p>
                 <p>{{ product.price }} €</p>
             </article>
