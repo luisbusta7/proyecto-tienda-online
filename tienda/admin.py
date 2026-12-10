@@ -9,7 +9,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "price", "stock", "available"]
+    list_display = ["name", "category", "price", "stock", "available", "image"]
     list_filter = ["available", "category"]
     list_editable = ["price", "stock", "available"]
     prepopulated_fields = {"slug": ("name",)}

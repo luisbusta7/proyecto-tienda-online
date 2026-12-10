@@ -26,6 +26,7 @@ class Product(models.Model):
         name = models.CharField("nombre", max_length=200, unique=True)
         slug = models.SlugField(max_length=200, unique=True)
         description = models.TextField("descripción", blank=True)
+        image = models.ImageField("imagen", upload_to="productos/%Y/%m/", blank=True)
         price = models.DecimalField(
             "precio", 
             max_digits=10, 

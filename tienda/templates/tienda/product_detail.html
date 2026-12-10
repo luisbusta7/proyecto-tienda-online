@@ -10,6 +10,9 @@
 
     <h1>{{ product.name }}</h1>
     <p><strong>{{ product.price }} €</strong></p>
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="400">
+    {% endif %}
 
     {% if product.stock > 0 %}
         <p>En stock: {{ product.stock }} unidades</p>
