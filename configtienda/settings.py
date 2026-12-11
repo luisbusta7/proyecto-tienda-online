@@ -27,8 +27,11 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     'usuarios',
-    'tienda'
+    'tienda',
+    'carrito',
 ]
+
+CART_SESSION_ID = 'cart'
 
 AUTH_USER_MODEL = 'usuarios.User'
 
@@ -54,6 +57,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'carrito.context_processors.cart'
             ],
         },
     },

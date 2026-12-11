@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
 from .models import Product, Category
+from carrito.forms import CartAddProductForm
 
 def product_list(request, category_slug=None):
     category = None
@@ -16,6 +17,6 @@ def product_list(request, category_slug=None):
 
 def product_detail(request, id, slug):
     product = get_object_or_404(Product.objects.select_related('category'), id=id, slug=slug, available=True)
-    context = {'product': product}
-    return render(request, 'tienda/product_detail.html', context)
+    form = CartAddProductForm()
+    return render(request, "tienda/product_detail.html", {"product": product, "form": form})
 

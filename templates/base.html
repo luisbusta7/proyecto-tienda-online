@@ -7,6 +7,7 @@
 </head>
 <body>
     <header>
+        <a href="{% url 'carrito:cart_detail' %}">Carrito ({{ cart|length }})</a>
         <a href="{% url 'tienda:product_list' %}">Tienda</a>
         {% if user.is_authenticated %}
             <span>Hola, {{ user.username }}</span>
@@ -14,6 +15,13 @@
     </header>
 
     <main>
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 </body>
