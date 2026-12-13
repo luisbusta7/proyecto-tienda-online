@@ -8,6 +8,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('carrito/', include('carrito.urls')),
     path('', include('tienda.urls')),
+    path("cuenta/", include("usuarios.urls")),
 ]
 
 if settings.DEBUG:

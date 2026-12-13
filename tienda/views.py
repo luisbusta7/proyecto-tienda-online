@@ -19,4 +19,3 @@ def product_detail(request, id, slug):
     product = get_object_or_404(Product.objects.select_related('category'), id=id, slug=slug, available=True)
     form = CartAddProductForm()
     return render(request, "tienda/product_detail.html", {"product": product, "form": form})
-
