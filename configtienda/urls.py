@@ -7,6 +7,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('carrito/', include('carrito.urls')),
+    path('pagos/', include('pagos.urls')),
     path('', include('tienda.urls')),
     path("cuenta/", include("usuarios.urls")),
 ]

@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     'usuarios',
     'tienda',
     'carrito',
+    'pagos',
 ]
 
 CART_SESSION_ID = 'cart'

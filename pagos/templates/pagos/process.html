@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Pagar pedido {{ order.id }}{% endblock %}
+
+{% block content %}
+    <h1>Pagar pedido {{ order.id }}</h1>
+    <p><strong>Total a pagar: {{ total }} €</strong></p>
+
+    <p><strong>⚠️ Pasarela de pago simulada. No introduzcas una tarjeta real.</strong></p>
+    <ul>
+        <li>Pago aprobado: 4242 4242 4242 4242</li>
+        <li>Pago denegado: 4000 0000 0000 0002</li>
+        <li>Cualquier fecha futura y cualquier CVC de 3 dígitos.</li>
+    </ul>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Pagar {{ total }} €</button>
+    </form>
+
+    <p><a href="{% url 'tienda:order_detail' order.id %}">Pagar más tarde</a></p>
+{% endblock %}

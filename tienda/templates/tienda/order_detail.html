@@ -7,6 +7,14 @@
     <p>Fecha: {{ order.created_at|date:"d/m/Y H:i" }}</p>
     <p>Estado: <strong>{{ order.get_status_display }}</strong></p>
 
+    {% if order.status == "pendiente" %}
+        <p><a href="{% url 'pagos:process' order.id %}">Pagar ahora</a></p>
+    {% endif %}
+
+    {% for payment in order.payments.all %}
+        <p>{{ payment.created_at|date:"d/m/Y H:i" }}: pago {{ payment.get_status_display|lower }} con la tarjeta terminada en {{ payment.card_last4dig }}</p>
+    {% endfor %}
+
     <h2>Productos</h2>
     <table>
         <thead>
