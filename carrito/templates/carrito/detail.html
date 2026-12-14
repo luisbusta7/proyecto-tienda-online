@@ -6,6 +6,7 @@
     <h1>Tu carrito</h1>
 
     {% if items %}
+        <p><a href="{% url 'tienda:order_create' %}">Finalizar compra</a></p>
         <table>
             <thead>
                 <tr>

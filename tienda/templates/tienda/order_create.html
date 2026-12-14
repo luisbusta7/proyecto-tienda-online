@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Finalizar compra{% endblock %}
+
+{% block content %}
+    <h1>Finalizar compra</h1>
+
+    <h2>Resumen</h2>
+    <ul>
+        {% for item in cart %}
+            <li>{{ item.quantity }} x {{ item.product.name }}: {{ item.total_price }} €</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total: {{ cart.get_total_price }} €</strong></p>
+
+    <h2>Datos de envío</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Confirmar pedido</button>
+    </form>
+{% endblock %}
