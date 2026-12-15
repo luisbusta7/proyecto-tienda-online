@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from django.contrib.messages import constants as message_constants
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,10 @@ INSTALLED_APPS = [
     'tienda',
     'carrito',
     'pagos',
-    'panel'
+    'panel',
+    
+    'crispy_forms',
+    'crispy_bootstrap5',
 ]
 
 CART_SESSION_ID = 'cart'
@@ -124,3 +128,10 @@ MEDIA_ROOT = BASE_DIR / 'media'
 LOGIN_URL = "usuarios:login"
 LOGIN_REDIRECT_URL = "tienda:product_list"
 LOGOUT_REDIRECT_URL = "tienda:product_list"
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+MESSAGE_TAGS = {
+    message_constants.ERROR: "danger",
+}

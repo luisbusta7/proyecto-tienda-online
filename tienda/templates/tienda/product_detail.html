@@ -1,29 +1,44 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block title %}{{ product.name }}{% endblock %}
 
 {% block content %}
-    <p>
-        <a href="{% url 'tienda:product_list' %}">Productos</a> /
-        <a href="{% url 'tienda:product_list_by_category' product.category.slug %}">{{ product.category.name }}</a>
-    </p>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'tienda:product_list' %}">Productos</a></li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'tienda:product_list_by_category' product.category.slug %}">{{ product.category.name }}</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
 
-    <h1>{{ product.name }}</h1>
-    <p><strong>{{ product.price }} €</strong></p>
-    {% if product.image %}
-        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="400">
-    {% endif %}
+    <div class="row g-4">
+        <div class="col-md-6">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}">
+            {% else %}
+                <div class="bg-secondary-subtle rounded d-flex align-items-center justify-content-center text-muted" style="height: 300px;">Sin imagen</div>
+            {% endif %}
+        </div>
 
-    {% if product.stock > 0 %}
-        <p>En stock: {{ product.stock }} unidades</p>
-            <form action="{% url 'carrito:cart_add' product.id %}" method="post">
-                {% csrf_token %}
-                {{ form }}
-                <button type="submit">Añadir al carrito</button>
-            </form>
-    {% else %}
-        <p>Agotado</p>
-    {% endif %}
+        <div class="col-md-6">
+            <h1 class="h2">{{ product.name }}</h1>
+            <p class="fs-3 fw-bold text-primary">{{ product.price }} €</p>
 
-    {{ product.description|linebreaks }}
+            {% if product.stock > 0 %}
+                <p><span class="badge bg-success">En stock: {{ product.stock }} unidades</span></p>
+                <form action="{% url 'carrito:cart_add' product.id %}" method="post" class="mb-4" style="max-width: 200px;">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary w-100">Añadir al carrito</button>
+                </form>
+            {% else %}
+                <p><span class="badge bg-danger">Agotado</span></p>
+            {% endif %}
+
+            <div>{{ product.description|linebreaks }}</div>
+        </div>
+    </div>
 {% endblock %}

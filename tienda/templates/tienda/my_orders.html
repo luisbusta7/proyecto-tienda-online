@@ -3,30 +3,32 @@
 {% block title %}Mis pedidos{% endblock %}
 
 {% block content %}
-    <h1>Mis pedidos</h1>
+    <h1 class="h3 mb-4">Mis pedidos</h1>
 
     {% if orders %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Pedido</th>
-                    <th>Fecha</th>
-                    <th>Estado</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for order in orders %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle bg-white shadow-sm">
+                <thead class="table-light">
                     <tr>
-                        <td><a href="{% url 'tienda:order_detail' order.id %}">Pedido {{ order.id }}</a></td>
-                        <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
-                        <td>{{ order.get_status_display }}</td>
-                        <td>{{ order.get_total_cost }} €</td>
+                        <th>Pedido</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th class="text-end">Total</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td><a href="{% url 'tienda:order_detail' order.id %}">Pedido {{ order.id }}</a></td>
+                            <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                            <td><span class="badge text-bg-{{ order.get_status_color }}">{{ order.get_status_display }}</span></td>
+                            <td class="text-end">{{ order.get_total_cost }} €</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     {% else %}
-        <p>Todavía no has hecho ningún pedido.</p>
+        <div class="alert alert-info">Todavía no has hecho ningún pedido.</div>
     {% endif %}
 {% endblock %}

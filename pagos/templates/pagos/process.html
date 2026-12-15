@@ -1,23 +1,33 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block title %}Pagar pedido {{ order.id }}{% endblock %}
 
 {% block content %}
-    <h1>Pagar pedido {{ order.id }}</h1>
-    <p><strong>Total a pagar: {{ total }} €</strong></p>
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="h4 card-title">Pagar pedido {{ order.id }}</h1>
+                    <p class="fs-4 fw-bold">{{ total }} €</p>
 
-    <p><strong>⚠️ Pasarela de pago simulada. No introduzcas una tarjeta real.</strong></p>
-    <ul>
-        <li>Pago aprobado: 4242 4242 4242 4242</li>
-        <li>Pago denegado: 4000 0000 0000 0002</li>
-        <li>Cualquier fecha futura y cualquier CVC de 3 dígitos.</li>
-    </ul>
+                    <div class="alert alert-warning small">
+                        <strong>Pasarela de pago simulada.</strong> No introduzcas una tarjeta real.<br>
+                        Aprobado: <code>4242 4242 4242 4242</code><br>
+                        Denegado: <code>4000 0000 0000 0002</code><br>
+                        Cualquier fecha futura y cualquier CVC de 3 dígitos.
+                    </div>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Pagar {{ total }} €</button>
-    </form>
-
-    <p><a href="{% url 'tienda:order_detail' order.id %}">Pagar más tarde</a></p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-success btn-lg w-100">Pagar {{ total }} €</button>
+                    </form>
+                </div>
+            </div>
+            <p class="text-center mt-3">
+                <a href="{% url 'tienda:order_detail' order.id %}">Pagar más tarde</a>
+            </p>
+        </div>
+    </div>
 {% endblock %}

@@ -67,7 +67,19 @@ class Order(models.Model):
         }
 
     def estados_permitidos(self):
-            return self.TRANSICIONES.get(self.status, [])  
+            return self.TRANSICIONES.get(self.status, [])
+    
+    COLORES_ESTADO = {
+        Status.PENDIENTE: "warning",
+        Status.PAGADO: "primary",
+        Status.ENVIADO: "info",
+        Status.ENTREGADO: "success",
+        Status.CANCELADO: "secondary",
+    }
+
+    def get_status_color(self):
+        return self.COLORES_ESTADO.get(self.status, "secondary")     
+    
         
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
