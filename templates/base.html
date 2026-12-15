@@ -12,6 +12,9 @@
         {% if user.is_authenticated %}
             <span>Hola, {{ user.username }}</span>
             <a href="{% url 'tienda:my_orders' %}">Mis pedidos</a>
+            {% if user.es_administrador %}
+                <a href="{% url 'panel:order_list' %}">Panel de pedidos</a>
+            {% endif %}
             <form action="{% url 'usuarios:logout' %}" method="post">
                 {% csrf_token %}
                 <button type="submit">Cerrar sesión</button>

@@ -10,6 +10,7 @@ urlpatterns = [
     path('pagos/', include('pagos.urls')),
     path('', include('tienda.urls')),
     path("cuenta/", include("usuarios.urls")),
+    path("panel/", include("panel.urls")),
 ]
 
 if settings.DEBUG:

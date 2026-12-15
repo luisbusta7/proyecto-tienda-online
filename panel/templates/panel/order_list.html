@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Panel de pedidos{% endblock %}
+
+{% block content %}
+    <h1>Panel de pedidos</h1>
+
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Filtrar</button>
+        <a href="{% url 'panel:order_list' %}">Quitar filtros</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Estado</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in page %}
+                <tr>
+                    <td><a href="{% url 'panel:order_detail' order.id %}">Pedido {{ order.id }}</a></td>
+                    <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+                    <td>{{ order.full_name }} ({{ order.user.username }})</td>
+                    <td>{{ order.get_status_display }}</td>
+                    <td>{{ order.get_total_cost }} €</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No hay pedidos con esos filtros.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        {% if page.has_previous %}
+            <a href="?{{ filtros }}&page={{ page.previous_page_number }}">Anterior</a>
+        {% endif %}
+        Página {{ page.number }} de {{ page.paginator.num_pages }}
+        {% if page.has_next %}
+            <a href="?{{ filtros }}&page={{ page.next_page_number }}">Siguiente</a>
+        {% endif %}
+    </p>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Gestionar pedido {{ order.id }}{% endblock %}
+
+{% block content %}
+    <h1>Pedido {{ order.id }}</h1>
+    <p>Cliente: {{ order.user.username }} ({{ order.user.email }})</p>
+    <p>Fecha: {{ order.created_at|date:"d/m/Y H:i" }}</p>
+    <p>Estado actual: <strong>{{ order.get_status_display }}</strong></p>
+
+    {% if form.fields.status.choices %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Cambiar estado</button>
+        </form>
+    {% else %}
+        <p>Este pedido ya no admite cambios de estado.</p>
+    {% endif %}
+
+    <h2>Productos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.price }} €</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.get_cost }} €</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><strong>Total: {{ order.get_total_cost }} €</strong></p>
+
+    <h2>Envío</h2>
+    <p>{{ order.full_name }}<br>{{ order.address }}<br>{{ order.postal_code }} {{ order.city }}</p>
+
+    <h2>Pagos</h2>
+    {% for payment in order.payments.all %}
+        <p>{{ payment.created_at|date:"d/m/Y H:i" }}: {{ payment.get_status_display }}, {{ payment.amount }} €, tarjeta terminada en {{ payment.card_last4 }}</p>
+    {% empty %}
+        <p>Sin intentos de pago.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'panel:order_list' %}">Volver al panel</a></p>
+{% endblock %}

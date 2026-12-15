@@ -57,6 +57,17 @@ class Order(models.Model):
         ENVIADO = "enviado", "Enviado"
         ENTREGADO = "entregado", "Entregado"
         CANCELADO = "cancelado", "Cancelado"
+    
+    TRANSICIONES = {
+            Status.PENDIENTE: [Status.CANCELADO],
+            Status.PAGADO: [Status.ENVIADO, Status.CANCELADO],
+            Status.ENVIADO: [Status.ENTREGADO],
+            Status.ENTREGADO: [],
+            Status.CANCELADO: [],
+        }
+
+    def estados_permitidos(self):
+            return self.TRANSICIONES.get(self.status, [])  
         
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
