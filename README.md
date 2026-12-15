@@ -47,8 +47,8 @@ Desplegado en PythonAnywhere.
 ## Instalación
 
 ```bash
-git clone https://github.com/luisbusta7/tienda-django.git
-cd tienda-django
+git clone https://github.com/luisbusta7/proyecto-tienda-online.git
+cd proyecto-tienda-online
 python3 -m venv venv
 source venv/bin/activate
 python -m pip install -r requirements.txt
