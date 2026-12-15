@@ -62,12 +62,12 @@ def order_create(request):
                 return redirect("carrito:cart_detail")
 
             cart.clear()
-            messages.success(request, f"Pedido {order.id} creado correctamente.")
-            return redirect("tienda:order_detail", order_id=order.id)
-    else:
-            cart.clear()
             messages.success(request, f"Pedido {order.id} creado. Completa el pago para confirmarlo.")
             return redirect("pagos:process", order_id=order.id)
+    else:
+        form = OrderCreateForm()
+
+    return render(request, "tienda/order_create.html", {"form": form, "cart": cart})
 
 
 @login_required

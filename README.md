@@ -70,7 +70,11 @@ Para crear administradores de la tienda, entra en `/admin/` y cambia el **rol** 
 
 ## Tests
 
+Para ejecutar los tests:
 
+```bash
+python manage.py test
+```
 
 ## Decisiones de diseño
 

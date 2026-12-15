@@ -71,7 +71,7 @@
                 <ul class="list-group list-group-flush">
                     {% for payment in order.payments.all %}
                         <li class="list-group-item small">
-                            {{ payment.created_at|date:"d/m/Y H:i" }} · {{ payment.get_status_display }} · {{ payment.amount }} € · tarjeta terminada en {{ payment.card_last4 }}
+                            {{ payment.created_at|date:"d/m/Y H:i" }} · {{ payment.get_status_display }} · {{ payment.amount }} € · tarjeta terminada en {{ payment.card_last4dig }}
                         </li>
                     {% empty %}
                         <li class="list-group-item small text-muted">Sin intentos de pago.</li>
