@@ -60,6 +60,7 @@ Pega la clave generada en `SECRET_KEY` dentro de `.env` y después:
 
 ```bash
 python manage.py migrate
+python manage.py cargar_demo
 python manage.py createsuperuser
 python manage.py runserver
 ```
