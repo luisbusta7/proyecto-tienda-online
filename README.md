@@ -4,7 +4,7 @@ E-commerce básico sin pasarela de pago real, desarrollado con Django como tarea
 
 ## Demo online
 
-🔗 PENDIENTE (se añade al desplegar)
+🔗 https://luisbusta7tienda.pythonanywhere.com
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
